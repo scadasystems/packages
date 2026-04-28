@@ -210,6 +210,14 @@ class AndroidVideoPlayer extends VideoPlayerPlatform {
     return _api.setMixWithOthers(mixWithOthers);
   }
 
+  /// [PATCH:scadasystems] Android-only. Call before creating a player so the
+  /// upcoming ExoPlayer skips audio renderer init (handles broken/unsupported
+  /// AAC streams). Reset to false after the silent player is created if the
+  /// next player needs audio. Persists on sharedOptions until changed.
+  Future<void> setDisableAudioTrack(bool disableAudioTrack) {
+    return _api.setDisableAudioTrack(disableAudioTrack);
+  }
+
   @override
   Future<List<VideoAudioTrack>> getAudioTracks(int playerId) async {
     final NativeAudioTrackData nativeData = await _playerWith(id: playerId).getAudioTracks();

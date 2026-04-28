@@ -678,6 +678,9 @@ interface AndroidVideoPlayerApi {
 
   fun setMixWithOthers(mixWithOthers: Boolean)
 
+  // [PATCH:scadasystems] See pigeons/messages.dart.
+  fun setDisableAudioTrack(disableAudioTrack: Boolean)
+
   fun getLookupKeyForAsset(asset: String, packageName: String?): String
 
   companion object {
@@ -796,6 +799,30 @@ interface AndroidVideoPlayerApi {
             val wrapped: List<Any?> =
                 try {
                   api.setMixWithOthers(mixWithOthersArg)
+                  listOf(null)
+                } catch (exception: Throwable) {
+                  MessagesPigeonUtils.wrapError(exception)
+                }
+            reply.reply(wrapped)
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      // [PATCH:scadasystems] mirrors setMixWithOthers handler.
+      run {
+        val channel =
+            BasicMessageChannel<Any?>(
+                binaryMessenger,
+                "dev.flutter.pigeon.video_player_android.AndroidVideoPlayerApi.setDisableAudioTrack$separatedMessageChannelSuffix",
+                codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val disableAudioTrackArg = args[0] as Boolean
+            val wrapped: List<Any?> =
+                try {
+                  api.setDisableAudioTrack(disableAudioTrackArg)
                   listOf(null)
                 } catch (exception: Throwable) {
                   MessagesPigeonUtils.wrapError(exception)

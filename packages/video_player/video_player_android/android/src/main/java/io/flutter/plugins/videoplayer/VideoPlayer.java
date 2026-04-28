@@ -75,6 +75,18 @@ public abstract class VideoPlayer implements VideoPlayerInstanceApi {
       trackSelector = (DefaultTrackSelector) exoPlayer.getTrackSelector();
     }
 
+    // [PATCH:scadasystems] Disable audio track BEFORE prepare() so the audio
+    // renderer is never initialized. Avoids decoder init failures from broken
+    // or unsupported AAC streams (signage videos with malformed audio).
+    if (options.disableAudioTrack) {
+      exoPlayer.setTrackSelectionParameters(
+          exoPlayer
+              .getTrackSelectionParameters()
+              .buildUpon()
+              .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, true)
+              .build());
+    }
+
     exoPlayer.setMediaItem(mediaItem);
     exoPlayer.prepare();
     exoPlayer.addListener(createExoPlayerEventListener(exoPlayer, surfaceProducer));

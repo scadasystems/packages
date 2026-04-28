@@ -157,6 +157,10 @@ abstract class AndroidVideoPlayerApi {
   TexturePlayerIds createForTextureView(CreationOptions options);
   void dispose(int playerId);
   void setMixWithOthers(bool mixWithOthers);
+  // [PATCH:scadasystems] Disable audio track at ExoPlayer level for next-created
+  // players. Bypasses audio renderer init so videos with broken/unsupported AAC
+  // streams still play (signage use case). See README of this fork.
+  void setDisableAudioTrack(bool disableAudioTrack);
   String getLookupKeyForAsset(String asset, String? packageName);
 }
 

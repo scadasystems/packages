@@ -185,6 +185,12 @@ public class VideoPlayerPlugin implements FlutterPlugin, AndroidVideoPlayerApi {
     sharedOptions.mixWithOthers = mixWithOthers;
   }
 
+  // [PATCH:scadasystems] See VideoPlayerOptions#disableAudioTrack.
+  @Override
+  public void setDisableAudioTrack(boolean disableAudioTrack) {
+    sharedOptions.disableAudioTrack = disableAudioTrack;
+  }
+
   @Override
   public @NonNull String getLookupKeyForAsset(@NonNull String asset, @Nullable String packageName) {
     return packageName == null

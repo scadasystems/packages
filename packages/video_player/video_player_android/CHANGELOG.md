@@ -1,3 +1,10 @@
+## 2.9.6+scadasystems.1
+
+* [scadasystems fork] Adds `AndroidVideoPlayerApi.setDisableAudioTrack(bool)`
+  to skip ExoPlayer audio renderer initialization for the next-created player.
+  Workaround for signage videos with malformed/unsupported AAC streams that
+  crash the device decoder (`OMX.google.aac.decoder` configure errors).
+
 ## 2.9.6
 
 * Migrates to Built-in Kotlin to support AGP 9.
